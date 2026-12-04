@@ -6,7 +6,7 @@ Guidance for Claude Code in this repository. Deep references live under `.claude
 
 `msstc4php/vo-einvoicing-doctrine`: Doctrine ORM and MongoDB ODM types for `msstc4php/vo-einvoicing`. Built on the
 abstract types of `msstc4php/vo-base-doctrine`. PHP >= 8.4. No Symfony dependency; `Orm` and `Odm` never see each other
-(`deptrac.yaml`). Not released yet; this is the scaffold with empty registrars.
+(`deptrac.yaml`). 13 types per branch, one per value object; 0.1.0 is not tagged yet.
 
 ## Common commands
 
@@ -35,6 +35,6 @@ Tool configuration is byte-identical to the `php84` templates of `msstc4symfony/
 
 ## Adding a class of `vo-einvoicing`
 
-Every non-abstract value object needs one ORM and one ODM type, named `einv_<snake_name>`, with a flat class
-(`Orm\LeitwegIdType`). `columnLength()` returns the class's `MAX_LENGTH`; the test samples carry the length as a literal.
-Register the type in both `TypeRegistrar`s. Type names and column lengths are frozen per major.
+Every non-abstract value object (not the enum `FR\AddressingMesh`) needs one ORM and one ODM type, named
+`einv_<snake_name>` (`einv_<cc>_<snake_name>` for a national class), with a flat class (`Orm\DeLeitwegIdType`). `columnLength()` returns the class's `MAX_LENGTH`; `tests/Support/Samples.php` carries the length as a literal plus a value at the longest form.
+Register the type in both `TypeRegistrar`s, bump the counts (13) in `TypeRegistrarTest` and `EveryEInvoicingClassHasATypeTest`, and add a `Samples` row; the discovery test fails until all are done. Type names and column lengths are frozen per major.

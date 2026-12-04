@@ -1,7 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.0] - 2026-12-04
 
 ### Added
 
-- Package scaffold: empty `Orm\TypeRegistrar` and `Odm\TypeRegistrar` (`registerAll()`, `types()`).
+- 13 ORM and 13 ODM types, one per value object of `msstc4php/vo-einvoicing` ^0.1, named `einv_<snake_name>` or
+  `einv_<cc>_<snake_name>`. ORM columns are `VARCHAR(MAX_LENGTH)` of the value object; the canonical value is stored.
+- `Orm\TypeRegistrar` and `Odm\TypeRegistrar` (`registerAll()`, `types()`).
+- A contract test that fails when a public value object of vo-einvoicing has no type.

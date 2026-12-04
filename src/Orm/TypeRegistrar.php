@@ -15,7 +15,21 @@ final class TypeRegistrar
     /**
      * @var array<non-empty-string, class-string<Type>>
      */
-    private const array TYPES = [];
+    private const array TYPES = [
+        ParticipantIdentifierType::NAME => ParticipantIdentifierType::class,
+        SchemeCodeType::NAME => SchemeCodeType::class,
+        ElectronicAddressType::NAME => ElectronicAddressType::class,
+        DeLeitwegIdType::NAME => DeLeitwegIdType::class,
+        DeGebaType::NAME => DeGebaType::class,
+        ItCodiceDestinatarioType::NAME => ItCodiceDestinatarioType::class,
+        PlKsefNumberType::NAME => PlKsefNumberType::class,
+        FrAddressingIdentifierType::NAME => FrAddressingIdentifierType::class,
+        FrRoutingCodeType::NAME => FrRoutingCodeType::class,
+        InvoiceTypeCodeType::NAME => InvoiceTypeCodeType::class,
+        PaymentMeansCodeType::NAME => PaymentMeansCodeType::class,
+        VatCategoryCodeType::NAME => VatCategoryCodeType::class,
+        VatExemptionReasonCodeType::NAME => VatExemptionReasonCodeType::class,
+    ];
 
     public static function registerAll(): void
     {
