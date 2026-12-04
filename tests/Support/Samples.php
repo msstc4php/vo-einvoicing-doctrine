@@ -32,8 +32,8 @@ final class Samples
      */
     public static function strings(): iterable
     {
-        yield 'participant_identifier' => ['einv_participant_identifier', ParticipantIdentifier::from('0088:1234567890128'), 135, self::BAD_STORED, ParticipantIdentifier::from('0088:' . \str_repeat('a', 130))];
-        yield 'scheme_code' => ['einv_scheme_code', SchemeCode::from('0088'), 4, self::BAD_STORED, SchemeCode::from('0225')];
+        yield 'participant_identifier' => ['einv_peppol_participant_identifier', ParticipantIdentifier::from('0088:1234567890128'), 135, self::BAD_STORED, ParticipantIdentifier::from('0088:' . \str_repeat('a', 130))];
+        yield 'scheme_code' => ['einv_peppol_scheme_code', SchemeCode::from('0088'), 4, self::BAD_STORED, SchemeCode::from('0225')];
         yield 'electronic_address' => ['einv_electronic_address', ElectronicAddress::from('EM:buyer@example.com'), 259, self::BAD_STORED, ElectronicAddress::of('0088', \str_repeat('é', 254))];
         yield 'de leitweg_id' => ['einv_de_leitweg_id', LeitwegId::fromParts('991', '01234'), 46, self::BAD_STORED, LeitwegId::fromParts('123456789012', \str_repeat('A', 30))];
         yield 'de geba' => ['einv_de_geba', Geba::from('DE123456789'), 26, self::BAD_STORED, Geba::from('DE123456789-12345.ABCDEFGH')];

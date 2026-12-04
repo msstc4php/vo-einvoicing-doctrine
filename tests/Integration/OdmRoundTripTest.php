@@ -12,7 +12,7 @@ use MongoDB\Driver\Exception\Exception as MongoException;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\DeLeitwegIdType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\ElectronicAddressType;
-use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\ParticipantIdentifierType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\PeppolParticipantIdentifierType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\PlKsefNumberType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Support\Odm\EInvoice;
@@ -23,7 +23,7 @@ use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(ParticipantIdentifierType::class)]
+#[CoversClass(PeppolParticipantIdentifierType::class)]
 #[CoversClass(PlKsefNumberType::class)]
 #[CoversClass(DeLeitwegIdType::class)]
 #[CoversClass(ElectronicAddressType::class)]

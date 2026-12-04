@@ -17,8 +17,8 @@ final class TypeRegistrar
      * @var array<non-empty-string, class-string<Type>>
      */
     private const array TYPES = [
-        ParticipantIdentifierType::NAME => ParticipantIdentifierType::class,
-        SchemeCodeType::NAME => SchemeCodeType::class,
+        PeppolParticipantIdentifierType::NAME => PeppolParticipantIdentifierType::class,
+        PeppolSchemeCodeType::NAME => PeppolSchemeCodeType::class,
         ElectronicAddressType::NAME => ElectronicAddressType::class,
         DeLeitwegIdType::NAME => DeLeitwegIdType::class,
         DeGebaType::NAME => DeGebaType::class,

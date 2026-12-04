@@ -23,15 +23,19 @@ Bare Doctrine: call `Orm\TypeRegistrar::registerAll()` (or `Odm\TypeRegistrar::r
 Symfony: map `TypeRegistrar::types()` under `doctrine.dbal.types` (ORM) or the top-level `doctrine_mongodb.types` (ODM).
 
 ```php
-#[ORM\Column(type: 'einv_participant_identifier')]
+#[ORM\Column(type: 'einv_peppol_participant_identifier')]
 private ParticipantIdentifier $participant;
 ```
 
 ## Type names and lengths
 
-Every name is `einv_<snake_name>`, or `einv_<cc>_<snake_name>` for a national class; the type classes are flat
-(`Orm\DeLeitwegIdType`, `Odm\ParticipantIdentifierType`). The ORM column is `VARCHAR(n)`, `n` being the class's public
+Every name is `einv_<snake_name>`, `einv_<cc>_<snake_name>` for a national class or `einv_peppol_<snake_name>` for a Peppol one; the type classes are flat
+(`Orm\DeLeitwegIdType`, `Odm\PeppolParticipantIdentifierType`). The ORM column is `VARCHAR(n)`, `n` being the class's public
 `MAX_LENGTH` (characters). The ODM field is a BSON string without a length.
+
+`Peppol\ParticipantIdentifier` is stored case-preserving (`0088:ABc`) while its `equals()` ignores case, so a unique
+index or a `WHERE participant = :p` treats case variants as different rows. Query and index on `LOWER(column)`, or store
+a lower-cased copy beside it when uniqueness matters.
 
 The canonical value is stored (`iso6523-actorid-upis::0088:ABc` is stored as `0088:ABc`, `992-abc123-79` as
 `992-ABC123-79`); there are no codecs.
@@ -46,8 +50,8 @@ On write a type accepts only its own value-object class; a plain string or anoth
 
 | Type name | Value object | Column length | Length derived from |
 |---|---|---|---|
-| `einv_participant_identifier` | `Peppol\ParticipantIdentifier` | 135 | `ParticipantIdentifier::MAX_LENGTH`, 4-digit scheme, `:`, up to 130 characters |
-| `einv_scheme_code` | `Peppol\SchemeCode` | 4 | `SchemeCode::MAX_LENGTH`, 4 digits |
+| `einv_peppol_participant_identifier` | `Peppol\ParticipantIdentifier` | 135 | `ParticipantIdentifier::MAX_LENGTH`, 4-digit scheme, `:`, up to 130 characters |
+| `einv_peppol_scheme_code` | `Peppol\SchemeCode` | 4 | `SchemeCode::MAX_LENGTH`, 4 digits |
 | `einv_electronic_address` | `En16931\ElectronicAddress` | 259 | `ElectronicAddress::MAX_LENGTH`, scheme, `:`, up to 254 characters of any script |
 | `einv_de_leitweg_id` | `DE\LeitwegId` | 46 | `LeitwegId::MAX_LENGTH`, 12 + 1 + 30 + 1 + 2 |
 | `einv_de_geba` | `DE\Geba` | 26 | `Geba::MAX_LENGTH`, 11 + 6 + 9 |

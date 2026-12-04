@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\DeLeitwegIdType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ElectronicAddressType;
-use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ParticipantIdentifierType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PeppolParticipantIdentifierType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PlKsefNumberType;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
@@ -24,7 +24,7 @@ class EInvoice
     public ?int $id = null;
 
     public function __construct(
-        #[ORM\Column(type: ParticipantIdentifierType::NAME)]
+        #[ORM\Column(type: PeppolParticipantIdentifierType::NAME)]
         public ParticipantIdentifier $participant,
         #[ORM\Column(type: PlKsefNumberType::NAME, nullable: true)]
         public ?KsefNumber $ksef = null,

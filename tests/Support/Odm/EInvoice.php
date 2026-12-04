@@ -8,7 +8,7 @@ use Doctrine\ODM\MongoDB\Mapping\Annotations as ODM;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\DeLeitwegIdType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\ElectronicAddressType;
-use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\ParticipantIdentifierType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\PeppolParticipantIdentifierType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\PlKsefNumberType;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
@@ -21,7 +21,7 @@ class EInvoice
     public ?string $id = null;
 
     public function __construct(
-        #[ODM\Field(type: ParticipantIdentifierType::NAME)]
+        #[ODM\Field(type: PeppolParticipantIdentifierType::NAME)]
         public ParticipantIdentifier $participant,
         #[ODM\Field(type: PlKsefNumberType::NAME, nullable: true)]
         public ?KsefNumber $ksef = null,

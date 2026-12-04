@@ -14,7 +14,7 @@ use Doctrine\ORM\Tools\SchemaTool;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\DeLeitwegIdType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ElectronicAddressType;
-use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ParticipantIdentifierType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PeppolParticipantIdentifierType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PlKsefNumberType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Support\Orm\EInvoice;
@@ -25,7 +25,7 @@ use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(ParticipantIdentifierType::class)]
+#[CoversClass(PeppolParticipantIdentifierType::class)]
 #[CoversClass(PlKsefNumberType::class)]
 #[CoversClass(DeLeitwegIdType::class)]
 #[CoversClass(ElectronicAddressType::class)]

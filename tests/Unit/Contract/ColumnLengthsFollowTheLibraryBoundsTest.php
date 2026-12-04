@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every ORM column follows the public `MAX_LENGTH` of its value object, the stored-value bound vo-organisations
+ * Every ORM column follows the public `MAX_LENGTH` of its value object, the stored-value bound vo-einvoicing
  * freezes from 1.0: `VARCHAR(MAX_LENGTH)`.
  */
 #[CoversNothing]

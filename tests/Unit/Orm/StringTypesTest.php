@@ -15,10 +15,10 @@ use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\FrAddressingIdentifierType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\FrRoutingCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\InvoiceTypeCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ItCodiceDestinatarioType;
-use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ParticipantIdentifierType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PaymentMeansCodeType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PeppolParticipantIdentifierType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PeppolSchemeCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\PlKsefNumberType;
-use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\SchemeCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\VatCategoryCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\VatExemptionReasonCodeType;
@@ -33,8 +33,8 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(ParticipantIdentifierType::class)]
-#[CoversClass(SchemeCodeType::class)]
+#[CoversClass(PeppolParticipantIdentifierType::class)]
+#[CoversClass(PeppolSchemeCodeType::class)]
 #[CoversClass(ElectronicAddressType::class)]
 #[CoversClass(DeLeitwegIdType::class)]
 #[CoversClass(DeGebaType::class)]

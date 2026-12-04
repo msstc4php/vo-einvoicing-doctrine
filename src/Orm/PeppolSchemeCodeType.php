@@ -5,22 +5,22 @@ declare(strict_types=1);
 namespace MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm;
 
 use MSSTC4PHP\ValueObject\Doctrine\Orm\AbstractStringVoType;
-use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
+use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
 use Override;
 
-final class ParticipantIdentifierType extends AbstractStringVoType
+final class PeppolSchemeCodeType extends AbstractStringVoType
 {
-    public const string NAME = 'einv_participant_identifier';
+    public const string NAME = 'einv_peppol_scheme_code';
 
     #[Override]
     protected function valueObjectClass(): string
     {
-        return ParticipantIdentifier::class;
+        return SchemeCode::class;
     }
 
     #[Override]
     protected function columnLength(): int
     {
-        return ParticipantIdentifier::MAX_LENGTH;
+        return SchemeCode::MAX_LENGTH;
     }
 }

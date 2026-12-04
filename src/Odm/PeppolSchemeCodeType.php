@@ -8,9 +8,9 @@ use MSSTC4PHP\ValueObject\Doctrine\Odm\AbstractStringVoType;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
 use Override;
 
-final class SchemeCodeType extends AbstractStringVoType
+final class PeppolSchemeCodeType extends AbstractStringVoType
 {
-    public const string NAME = 'einv_scheme_code';
+    public const string NAME = 'einv_peppol_scheme_code';
 
     #[Override]
     protected function valueObjectClass(): string

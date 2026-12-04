@@ -7,8 +7,9 @@ namespace MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm;
 use Doctrine\DBAL\Types\Type;
 
 /**
- * Registers every e-invoicing value-object type. Call once at bootstrap for bare Doctrine; under Symfony map {@see types()}
- * under `doctrine.dbal.types` instead. Registration is idempotent, so it is safe in long-running workers.
+ * Registers every e-invoicing value-object type. Call once at bootstrap for bare Doctrine; under Symfony map
+ * {@see types()} under `doctrine.dbal.types` instead. Registration is idempotent, so it is safe in long-running
+ * workers.
  */
 final class TypeRegistrar
 {
@@ -16,8 +17,8 @@ final class TypeRegistrar
      * @var array<non-empty-string, class-string<Type>>
      */
     private const array TYPES = [
-        ParticipantIdentifierType::NAME => ParticipantIdentifierType::class,
-        SchemeCodeType::NAME => SchemeCodeType::class,
+        PeppolParticipantIdentifierType::NAME => PeppolParticipantIdentifierType::class,
+        PeppolSchemeCodeType::NAME => PeppolSchemeCodeType::class,
         ElectronicAddressType::NAME => ElectronicAddressType::class,
         DeLeitwegIdType::NAME => DeLeitwegIdType::class,
         DeGebaType::NAME => DeGebaType::class,

@@ -8,9 +8,9 @@ use MSSTC4PHP\ValueObject\Doctrine\Odm\AbstractStringVoType;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use Override;
 
-final class ParticipantIdentifierType extends AbstractStringVoType
+final class PeppolParticipantIdentifierType extends AbstractStringVoType
 {
-    public const string NAME = 'einv_participant_identifier';
+    public const string NAME = 'einv_peppol_participant_identifier';
 
     #[Override]
     protected function valueObjectClass(): string
