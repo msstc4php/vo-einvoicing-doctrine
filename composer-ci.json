@@ -71,8 +71,5 @@
         "doctrine/dbal": "To persist the e-invoicing value objects as Doctrine ORM column types.",
         "doctrine/orm": "To map the e-invoicing value objects with Doctrine ORM.",
         "doctrine/mongodb-odm": "To persist the e-invoicing value objects with Doctrine MongoDB ODM."
-    },
-    "conflict": {
-        "phpstan/phpstan": ">=2.4"
     }
 }

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Unit\Contract;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Types\Type;
 use MSSTC4PHP\ValueObject\Contract\StringConvertible;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Support\Sqlite;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -35,7 +35,7 @@ final class ColumnLengthsFollowTheLibraryBoundsTest extends TestCase
     public function testTheColumnIsTheMaxLengthOfTheValueObject(string $name, StringConvertible $sample): void
     {
         TypeRegistrar::registerAll();
-        $platform = new SQLitePlatform();
+        $platform = Sqlite::platform();
         $bound = \constant($sample::class . '::MAX_LENGTH');
         self::assertIsInt($bound);
 

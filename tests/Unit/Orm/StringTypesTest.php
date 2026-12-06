@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Unit\Orm;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
 use InvalidArgumentException;
 use MSSTC4PHP\ValueObject\Contract\StringConvertible;
@@ -23,6 +23,7 @@ use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\VatCategoryCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\VatExemptionReasonCodeType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Tests\Support\Sqlite;
 use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierException;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
@@ -49,13 +50,13 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(TypeRegistrar::class)]
 final class StringTypesTest extends TestCase
 {
-    private SQLitePlatform $platform;
+    private AbstractPlatform $platform;
 
     #[Override]
     protected function setUp(): void
     {
         TypeRegistrar::registerAll();
-        $this->platform = new SQLitePlatform();
+        $this->platform = Sqlite::platform();
     }
 
     #[DataProviderExternal(Samples::class, 'stringPairs')]
